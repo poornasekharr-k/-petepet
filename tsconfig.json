@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "strict": true
+  },
+  "files": [],
+  "references": [
+    { "path": "packages/types" },
+    { "path": "packages/shared" },
+    { "path": "apps/server" }
+  ]
+}

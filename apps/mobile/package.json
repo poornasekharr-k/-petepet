@@ -1,0 +1,48 @@
+{
+  "name": "@petepet/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Expo + React Native + Expo Router + NativeWind mobile application for PetePet.",
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@expo-google-fonts/fredoka": "^0.4.1",
+    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
+    "@petepet/shared": "*",
+    "@petepet/types": "*",
+    "@supabase/supabase-js": "^2.121.0",
+    "expo": "~58.1.4",
+    "expo-auth-session": "~58.0.20",
+    "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.9",
+    "expo-font": "~58.0.12",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.1.1",
+    "expo-secure-store": "~58.0.4",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "expo-web-browser": "~58.1.0",
+    "nativewind": "^4.2.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-gesture-handler": "~3.3.0",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-svg": "15.16.0",
+    "react-native-worklets": "0.13.3"
+  },
+  "devDependencies": {
+    "@petepet/config": "*",
+    "@types/react": "~19.3.0",
+    "tailwindcss": "3.4.17"
+  }
+}

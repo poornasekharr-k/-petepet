@@ -1,0 +1,20 @@
+{
+  "name": "@petepet/config",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared TypeScript, design tokens, and Tailwind CSS configuration presets for PetePet.",
+  "exports": {
+    "./tokens": "./tokens.js",
+    "./tailwind/preset": "./tailwind/preset.js",
+    "./tsconfig/base.json": "./tsconfig/base.json",
+    "./tsconfig/library.json": "./tsconfig/library.json",
+    "./tsconfig/nextjs.json": "./tsconfig/nextjs.json",
+    "./tsconfig/server.json": "./tsconfig/server.json"
+  },
+  "files": [
+    "tokens.js",
+    "tokens.d.ts",
+    "tailwind",
+    "tsconfig"
+  ]
+}

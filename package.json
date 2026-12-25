@@ -1,0 +1,33 @@
+{
+  "name": "petepet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PetePet — One App. Every Pet. A Lifetime of Care. Cross-platform pet care monorepo.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "dev:web": "npm run dev --workspace=@petepet/web",
+    "dev:mobile": "npm run start --workspace=@petepet/mobile",
+    "dev:server": "npm run dev --workspace=@petepet/server",
+    "build:packages": "npm run build --workspace=@petepet/types && npm run build --workspace=@petepet/shared",
+    "build:web": "npm run build:packages && npm run build --workspace=@petepet/web",
+    "build:server": "npm run build:packages && npm run build --workspace=@petepet/server",
+    "build": "npm run build:packages && npm run build --workspace=@petepet/server && npm run build --workspace=@petepet/web",
+    "typecheck:packages": "npm run typecheck --workspace=@petepet/types && npm run typecheck --workspace=@petepet/shared",
+    "typecheck:web": "npm run typecheck --workspace=@petepet/web",
+    "typecheck:mobile": "npm run typecheck --workspace=@petepet/mobile",
+    "typecheck:server": "npm run typecheck --workspace=@petepet/server",
+    "typecheck": "npm run build:packages && npm run typecheck:packages && npm run typecheck:server && npm run typecheck:web && npm run typecheck:mobile",
+    "clean": "node -e \"const fs=require('fs'),p=['packages/types/dist','packages/shared/dist','apps/server/dist','apps/web/.next','apps/mobile/.expo']; for(const d of p){fs.rmSync(d,{recursive:true,force:true});}\""
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

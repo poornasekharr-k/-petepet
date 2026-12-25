@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1,
+    "folder": "auth",
+    "filename": "cat-covering-eyes.webp",
+    "found": false
+  },
+  {
+    "id": 2,
+    "folder": "errors",
+    "filename": "shocked-cat.webp",
+    "found": false
+  },
+  {
+    "id": 3,
+    "folder": "celebrations",
+    "filename": "laughing-dog.webp",
+    "found": false
+  },
+  {
+    "id": 4,
+    "folder": "dashboard",
+    "filename": "dog-sunglasses.webp",
+    "found": true,
+    "title": "File:Dog chillin' with red sunglasses (3545177630).jpg",
+    "mime": "image/jpeg",
+    "width": 3008,
+    "height": 2000,
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Dog_chillin%27_with_red_sunglasses_%283545177630%29.jpg/960px-Dog_chillin%27_with_red_sunglasses_%283545177630%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Dog_chillin%27_with_red_sunglasses_(3545177630).jpg",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "artist": "Rollan Budi from Vancouver, Canada"
+  },
+  {
+    "id": 5,
+    "folder": "reactions",
+    "filename": "confused-hamster.webp",
+    "found": true,
+    "title": "File:Maria close-up - Flickr - jpockele.jpg",
+    "mime": "image/jpeg",
+    "width": 819,
+    "height": 585,
+    "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Maria_close-up_-_Flickr_-_jpockele.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Maria_close-up_-_Flickr_-_jpockele.jpg",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "artist": "Jannes Pockele from Kalmthout, Belgium"
+  },
+  {
+    "id": 6,
+    "folder": "reactions",
+    "filename": "angry-kitten.webp",
+    "found": false
+  },
+  {
+    "id": 7,
+    "folder": "loading",
+    "filename": "sleeping-cat.webp",
+    "found": true,
+    "title": "File:Sleeping cate.jpg",
+    "mime": "image/jpeg",
+    "width": 4032,
+    "height": 3024,
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Sleeping_cate.jpg/960px-Sleeping_cate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Sleeping_cate.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "artist": "Ambika fast food"
+  },
+  {
+    "id": 8,
+    "folder": "dashboard",
+    "filename": "hungry-dog.webp",
+    "found": false
+  },
+  {
+    "id": 9,
+    "folder": "celebrations",
+    "filename": "excited-golden-retriever.webp",
+    "found": true,
+    "title": "File:Golden retriever close happy.jpg",
+    "mime": "image/jpeg",
+    "width": 2816,
+    "height": 2112,
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Golden_retriever_close_happy.jpg/960px-Golden_retriever_close_happy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Golden_retriever_close_happy.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "artist": "Photo by and (c)2007 Jina Lee"
+  },
+  {
+    "id": 10,
+    "folder": "dashboard",
+    "filename": "dog-glasses.webp",
+    "found": false
+  },
+  {
+    "id": 11,
+    "folder": "reactions",
+    "filename": "suspicious-rabbit.webp",
+    "found": false
+  },
+  {
+    "id": 12,
+    "folder": "reactions",
+    "filename": "confused-parrot.webp",
+    "found": false
+  },
+  {
+    "id": 13,
+    "folder": "errors",
+    "filename": "sad-puppy.webp",
+    "found": false
+  },
+  {
+    "id": 14,
+    "folder": "loading",
+    "filename": "cat-laptop.webp",
+    "found": false
+  },
+  {
+    "id": 15,
+    "folder": "celebrations",
+    "filename": "happy-dancing-dog.webp",
+    "found": false
+  },
+  {
+    "id": 16,
+    "folder": "reactions",
+    "filename": "screaming-cat.webp",
+    "found": true,
+    "title": "File:Cat crying.jpg",
+    "mime": "image/jpeg",
+    "width": 1024,
+    "height": 768,
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Cat_crying.jpg/960px-Cat_crying.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "descriptionUrl": "https://commons.wikimedia.org/wiki/File:Cat_crying.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "artist": "Diego Grez"
+  },
+  {
+    "id": 17,
+    "folder": "auth",
+    "filename": "cat-peeking-wall.webp",
+    "found": false
+  },
+  {
+    "id": 18,
+    "folder": "health",
+    "filename": "dog-toothbrush.webp",
+    "found": false
+  },
+  {
+    "id": 19,
+    "folder": "health",
+    "filename": "chubby-cat-scale.webp",
+    "found": false
+  },
+  {
+    "id": 20,
+    "folder": "celebrations",
+    "filename": "pet-celebration.webp",
+    "found": false
+  }
+]
