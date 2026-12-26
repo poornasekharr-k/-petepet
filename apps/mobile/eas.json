@@ -1,9 +1,15 @@
 {
   "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": { "EXPO_PUBLIC_API_URL": "https://petepet-api-psk.vercel.app" }
+    },
     "preview": {
       "distribution": "internal",
       "env": { "EXPO_PUBLIC_API_URL": "https://petepet-api-psk.vercel.app" },
-      "android": { "buildType": "apk" }
+      "android": { "buildType": "apk" },
+      "ios": { "simulator": true }
     },
     "production": {
       "env": { "EXPO_PUBLIC_API_URL": "https://petepet-api-psk.vercel.app" },

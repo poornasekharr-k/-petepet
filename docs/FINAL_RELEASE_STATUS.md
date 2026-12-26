@@ -35,6 +35,8 @@ Last updated: 2026-12-26
 - [ ] Real Gemini provider test
 - [ ] Signed EAS Android/iOS builds
 - [ ] Physical Android/iOS installation tests
+- [x] EAS preview and production profiles configured for APK/AAB and iOS simulator.
+- [ ] EAS login and signing credentials are not available in this environment.
 
 ## External blockers
 
