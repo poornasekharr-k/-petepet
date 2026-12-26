@@ -1,6 +1,13 @@
 {
   "build": {
-    "preview": { "distribution": "internal", "android": { "buildType": "apk" } },
-    "production": { "android": { "buildType": "app-bundle" } }
+    "preview": {
+      "distribution": "internal",
+      "env": { "EXPO_PUBLIC_API_URL": "https://petepet-api-psk.vercel.app" },
+      "android": { "buildType": "apk" }
+    },
+    "production": {
+      "env": { "EXPO_PUBLIC_API_URL": "https://petepet-api-psk.vercel.app" },
+      "android": { "buildType": "app-bundle" }
+    }
   }
 }

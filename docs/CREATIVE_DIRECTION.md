@@ -96,3 +96,4 @@ Reusable components live in `apps/web/src/components/pet/` and `apps/mobile/src/
 - **Medical emergencies, serious symptoms, medication dosages, vaccination alerts, and critical health information must ALWAYS use calm, clear, and professional language.**
 - **Never** use jokes that minimize an animal's suffering.
 - **Never** hide important medical or safety information behind animations or playful overlays.
+Check the rendered animal and crop at delivery. The original staring cat is the default login reaction. Password entry uses the paw-over-eyes photograph.

@@ -122,7 +122,7 @@ function LoginFormContent() {
     setLoginSuccess(true);
     const nextPath = searchParams.get("next");
     const destination =
-      nextPath && nextPath.startsWith("/") ? nextPath : AUTH_ROUTES.petSetup;
+      nextPath === AUTH_ROUTES.resetPassword ? AUTH_ROUTES.resetPassword : AUTH_ROUTES.petSetup;
 
     window.setTimeout(() => {
       router.replace(destination);

@@ -116,6 +116,5 @@ Note: Because `@petepet/types` and `@petepet/shared` export compiled output from
 
 ## 5. Current Phase & Handoff
 
-- **Current status:** Phase 3 (Real Supabase Authentication & User Profiles — awaiting user's local Supabase credentials & Google OAuth provider configuration for live end-to-end verification).
-- Do not build future application modules (pet profiles, dashboards, etc.) until instructed.
+- **Current status:** Web and API deployed. Multi-pet profiles and care records are under verification. Read docs/MASTER_IMPLEMENTATION_STATUS.md for scope and open items.
 - Always leave the repository passing `npm run typecheck` and `npm run build` (where applicable) before ending a phase.

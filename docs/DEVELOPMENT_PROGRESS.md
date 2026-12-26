@@ -2,7 +2,7 @@
 
 ## Current Status
 
-Phase 4 is implemented with live profile permissions and account tests pending (2026-12-26).
+Web and Express are deployed on Vercel Hobby. Shared care records, mobile email callbacks and printable web IDs have been added. See MASTER_IMPLEMENTATION_STATUS.md for test boundaries.
 
 ---
 
@@ -60,7 +60,7 @@ All checks executed on 2026-12-25:
 
 - [ ] Live email verification and separate-user authorization test (interactive user action)
 - [x] Applied the pets migration through the PetePet dashboard and notified PostgREST. The catalog confirmed the table, active column, four pet policies, four storage policies and private bucket. Anonymous REST reads now return 401 instead of PGRST205.
-- [ ] The authenticated role lacks profile SELECT, INSERT and UPDATE. Active switching requires authorization to restore these permissions under owner RLS.
+- [x] Dashboard results showed authenticated profile SELECT, INSERT and UPDATE. A rollback-only SQL test exercised active selection and cross-user isolation.
 - [x] Workspace type checks, production build, Android export and local pet validation tests passed. Two-account tests still need dedicated credentials.
 - [x] Added shared pet species, breed, weight, health and identity contracts
 - [x] Added owner-scoped `public.pets` table migration with RLS

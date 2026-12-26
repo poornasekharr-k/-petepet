@@ -2,6 +2,8 @@
 
 ## 1. Monorepo Architecture
 
+Web and Express deploy independently from main. The Next and Expo clients use Supabase Auth, PostgREST and private Storage with user sessions. The shared useCare hook loads the selected pet's events and checks row versions when completing or snoozing tasks. The Express service verifies bearer tokens before provider calls. See DATABASE.md and DEPLOYMENT.md for the deployed boundaries.
+
 PetePet uses **npm workspaces** to coordinate three runtime applications and three shared packages in a single repository:
 
 ```mermaid

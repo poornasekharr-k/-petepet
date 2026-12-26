@@ -13,5 +13,5 @@
 ## 2. Phase 4 (Module 2) — Multiple Pet Profiles
 
 - The December 25 pets migration has been applied via SQL Editor. Do not rerun it for a 401 from an anonymous request.
-- Obtain authorization for authenticated SELECT, INSERT and UPDATE on public.profiles. Check owner policies and RLS before applying any new grants through a timestamped migration.
+- Profile grants are present. Verify production and native redirects in DEPLOYMENT.md before email testing.
 - Run the live tests described in supabase/README.md with two dedicated accounts, then verify photo rendering, editing, active switching after restart, archive restoration and deletion on web and a mobile device.

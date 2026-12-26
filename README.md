@@ -2,6 +2,10 @@
 
 **One App. Every Pet. A Lifetime of Care.**
 
+[Open PetePet](https://petepet-web-psk.vercel.app) · [API health](https://petepet-api-psk.vercel.app/health) · [Verification and outstanding work](docs/MASTER_IMPLEMENTATION_STATUS.md)
+
+![PetePet production login](docs/login.png)
+
 PetePet is a cross-platform pet care application designed for **Android**, **iOS**, and **desktop/mobile web**, powered by a shared TypeScript backend, Supabase (PostgreSQL, Auth, Storage), and future Gemini AI integration.
 
 > PetePet strictly focuses on pet health, care, safety, records, and community — **no food delivery or e-commerce**.
@@ -158,9 +162,7 @@ npm run clean            # Remove dist/.next/.expo build folders
 - Shared cross-platform auth types and validation
 - Backend bearer-token verification
 
-Live end-to-end verification requires the user's Supabase project and OAuth provider
-settings to remain configured locally. The next application module is multiple pet
-profiles; it is not pre-built in this repository.
+Google sign-in requires provider setup. Email links require approved callback URLs.
 
 ## Phase 4 — Multiple Pet Profiles
 
@@ -175,4 +177,10 @@ The repository includes the implementation foundation for multiple pet profiles:
 - Server-side pet CRUD validation
 
 See [Supabase setup](supabase/README.md) for the database prerequisites and tests.
-The pets migration is live. Profile permissions and two-account verification remain pending.
+The pets and care migrations are live. Database policy checks passed. Full two-account sign-in and file transfer verification remains pending.
+
+## Care timeline
+
+Select a pet to schedule or record a meal, vaccination, appointment, activity or expense. Web supports local history downloads, calendar imports, printable pet IDs and missing pet posters. Imported reminders do not sync with later changes. MIRA text requires server-side provider configuration.
+
+See [testing](docs/TESTING.md), [deployment](docs/DEPLOYMENT.md), [security](docs/SECURITY.md) and [asset attribution](docs/ASSET_CREDITS.md).

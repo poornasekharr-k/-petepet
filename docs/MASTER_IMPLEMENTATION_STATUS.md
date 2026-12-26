@@ -1,13 +1,39 @@
-# PetePet implementation status
+﻿# PetePet implementation status
 
-- [x] Verified GitHub main base f06bfeb. Preserved existing Phase 4 working tree.
-- [x] Supabase dashboard results show RLS and authenticated profile grants. No account isolation claim.
-- [ ] In progress — apply care events after catalog check, connect clients and verify.
-- [ ] External setup — Google OAuth, Gemini, hosting, EAS signing and dedicated test logins.
+Last checked 2026-12-26. See TESTING.md and DEPLOYMENT.md for repeatable checks. The production release remains partial.
 
-## Care milestone
-Applied 20261226120000 through the SQL editor. No Supabase CLI migration history table was present. In a rolled back transaction two synthetic authenticated identities were used. The second saw 0 pets, 1 profile, 0 care rows and 0 photo objects. Anonymous care SELECT was false. Real login and Storage API tests remain pending.
-Local checks passed for typecheck, build and Expo exports on both platforms. Node tests passed four and skipped one.
-Vercel projects created. Next action is to verify deployments after GitHub sync.
-Web production returned 200 with 307 protected redirect. API entry fixed after HTTP 500. MIRA text integration awaiting provider. Five local tests passed, one live login test skipped. Recheck production after push.
-Production verified at ca26eb4 with web 200, protected page 307, health 200 and anonymous account 401. All six public Chrome widths passed. Added ID printing, optional contact QR, missing posters, calendar files and expense CSV. Six local tests passed. EAS whoami reported no login.
+## Live evidence
+
+- [x] Verified GitHub main at f06bfeb before preserving the existing Phase 4 work. Published pet management and care in 1683bdb and Express handler and MIRA in ca26eb4. Commit 4169beb adds printable IDs, mobile email callbacks, exports and CI.
+- [x] PetePet Supabase dashboard showed authenticated profile grants with owner policies. No CLI migration history relation existed. Applied 20261226120000_care_events.sql through SQL Editor. Anonymous REST reads returned 401 for pets and care_events.
+- [x] Used a transaction with synthetic Auth identities and local authenticated role claims. Inserted a pet, active selection, care row and photo metadata as A. B saw 0 pets, 1 profile, 0 care rows and 0 photo objects. Rolled back. This tested row visibility only.
+- [x] Vercel Hobby hosted web and API. Initial missing compiler resolved by including build dependencies. Fixed the Express default export. Website returned 200, /pet-setup returned 307 to login, API health returned 200 and /api/me returned 401 without credentials.
+- [x] Six Chrome public page checks passed including image decoding, network failures and width checks at 360, 390, 768, 1366, 1440 and 1920. Corrected a mislabeled cat photo found during visual inspection.
+- [x] Type checks, production build and both Expo exports passed. Six Node tests passed. The two-account login and Storage test skipped without credentials.
+- [ ] Next action is to verify production redirect settings, confirm two dedicated test accounts and exercise the authenticated web and mobile journeys. Check signed images and CRUD after session renewal.
+
+## Scope register
+
+| Brief | Status | Evidence or remaining work |
+| --- | --- | --- |
+| 03–04 | Partially implemented | Profiles, pets, active selection, private photos, care and RLS. Additional module schemas pending. |
+| 05 | Partially implemented | Email, recovery, refresh and OAuth code. Email confirmation enabled, Google disabled. Verify callbacks. Account settings and deletion incomplete. |
+| 06–08 | Partially implemented | Original assets, fonts, dialogue and motion preferences. Remaining poses, theme choices and advanced reactions pending. |
+| 09–10 | Partially implemented | Multi-pet forms, household list, timeline, pending and daily totals. Additional species, fields, trends and mobile navigation pending. |
+| 11–12 | Partially implemented | Manual dated care, due status, completion, calendar download and history. No dose validation, certificate storage, prescription inventory or clinical reports. |
+| 13 | Implemented but awaiting external configuration | Consent-gated web text request and authenticated Gemini endpoint only. Provider unavailable. Voice, media, chat history and clinical safety evaluation outstanding. |
+| 14–17 | Partially implemented | Manual meals, water, grooming, exercise, training and habitat logs. Inventory, nutrition guidance, GPS, goals and shared habitats pending. |
+| 18 | Partially implemented | Date filtering, completion, snooze and static ICS reminders. Recurrence, scheduler and push delivery pending. |
+| 19 | Not implemented | Invitations, access levels, assignments and expiry. |
+| 20–22 | Partially implemented | Web QR, printable card, lost poster, emergency map link, INR expense total and CSV. No public sharing, saved contacts, budgets, receipts or emergency resource library. |
+| 23 | Not implemented | Community, adoption, rescue and moderation. |
+| 24 | Partially implemented | Dated memory notes only. AI briefings, autopilot, safety checks, baselines, adoption simulator, vacation planner, household analysis and achievements pending. |
+| 25–26 | Partially implemented | Session controls, data export, bearer checks, CORS and RLS. Settings, legal pages, audit history and distributed limits pending. |
+| 27–29 | Partially implemented | GitHub, CI, public smoke tests and deployment. Authenticated production and device tests pending. |
+| 30 | Blocked | Android and iOS bundles under apps/mobile/dist. EAS CLI reported no login. No local Android SDK detected at default path. No signed builds, installation, device tests or store submissions. |
+| 31–34 | Partially implemented | Handoff documents maintained. Full product acceptance pending. |
+
+## External dependencies
+
+Verify Supabase URL settings in the authorized dashboard and complete Google provider configuration. Use isolated email accounts for sign-in checks. Set Gemini credentials only in server configuration after confirming free-tier access. Authenticate Expo and verify free build allowance and signing credentials.
+GitHub Actions run 51935149347 passed on 4169beb. Both Vercel projects reached Ready. Repeated all six browser widths and visually verified the original cat on production login.
