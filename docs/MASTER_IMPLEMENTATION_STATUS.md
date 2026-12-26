@@ -63,4 +63,6 @@ Production build, typecheck, 10 local tests and Android/iOS exports passed with 
 - [x] Core `public.pets` and `public.care_events` migrations resolve live and deny anonymous reads with RLS.
 - [ ] The 20261226170000 pet-life migration was not visible live and remains external to CLI verification.
 - [x] The 20261226170000 pet-life migration is rerunnable and passed isolated PGlite execution twice, including RLS/storage/assignment checks.
+- [x] Executed 20261226170000_pet_life.sql successfully in the authenticated Supabase SQL Editor for project eokzmqwaoousmhmgcsrn.
+- [x] Live REST verification resolved pet_journal, care_passes, pet_board, board_actions, board_blocks and care_alerts. Anonymous access remains RLS-denied.
 - [ ] Dedicated-account email, Google, Storage, two-account CRUD and mobile device tests remain credential-dependent.
