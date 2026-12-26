@@ -63,6 +63,7 @@ export default function MobileSignupScreen() {
       password,
       options: {
         data: { full_name: fullName.trim() },
+        emailRedirectTo: "petepet://auth/confirm",
       },
     });
     setSubmitting(false);

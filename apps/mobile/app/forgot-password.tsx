@@ -27,7 +27,9 @@ export default function MobileForgotPasswordScreen() {
     }
 
     setSubmitting(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim());
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: "petepet://auth/recover",
+    });
     setSubmitting(false);
 
     if (error) {

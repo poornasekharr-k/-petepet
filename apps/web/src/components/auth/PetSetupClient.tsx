@@ -1,6 +1,7 @@
 "use client";
 import { Care } from "./Care";
 import { Mira } from "./Mira";
+import { Identity } from "./Identity";
 
 import { ChangeEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -712,7 +713,7 @@ export function PetSetupClient({ fullName, email }: PetSetupClientProps) {
                   error
                     ? "/images/shocked-cat.webp"
                     : loading || registering
-                      ? "/images/cat-peeking-wall.webp"
+                      ? "/icons/app-icon-1024.png"
                       : notice
                         ? "/images/laughing-dog.webp"
                         : step === 0
@@ -796,6 +797,7 @@ export function PetSetupClient({ fullName, email }: PetSetupClientProps) {
                     </span>
                   )}
                 </div>
+                <Identity pet={pet} photo={photoUrls[pet.id]}/>
                 {photoUrls[pet.id] && (
                   <img
                     src={photoUrls[pet.id]}

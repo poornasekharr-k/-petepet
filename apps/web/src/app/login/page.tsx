@@ -27,8 +27,8 @@ const MOOD_VISUALS: Record<
   { src: string; alt: string; bubble: string; rotation: string }
 > = {
   peeking: {
-    src: "/images/cat-peeking-wall.webp",
-    alt: "Cat peeking from behind a wall",
+    src: "/icons/app-icon-1024.png",
+    alt: "PetePet's staring cat",
     bubble: "Typing carefully? I'm watching.",
     rotation: "-rotate-2",
   },

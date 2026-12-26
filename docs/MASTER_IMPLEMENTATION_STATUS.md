@@ -10,3 +10,4 @@ Applied 20261226120000 through the SQL editor. No Supabase CLI migration history
 Local checks passed for typecheck, build and Expo exports on both platforms. Node tests passed four and skipped one.
 Vercel projects created. Next action is to verify deployments after GitHub sync.
 Web production returned 200 with 307 protected redirect. API entry fixed after HTTP 500. MIRA text integration awaiting provider. Five local tests passed, one live login test skipped. Recheck production after push.
+Production verified at ca26eb4 with web 200, protected page 307, health 200 and anonymous account 401. All six public Chrome widths passed. Added ID printing, optional contact QR, missing posters, calendar files and expense CSV. Six local tests passed. EAS whoami reported no login.

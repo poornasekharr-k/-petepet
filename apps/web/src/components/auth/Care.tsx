@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {useCare} from "@petepet/shared/useCare";
-import {careUnits,localMinute} from "@petepet/shared";
+import {calendarEntry,careUnits,expenseCsv,localMinute} from "@petepet/shared";
 import type {PetProfile} from "@petepet/types";
 import {getSupabaseBrowserClient} from "@/lib/supabase/client";
 
@@ -10,10 +10,10 @@ export function Care({pet}:{pet:PetProfile}){
  const unit=careUnits[c.kind];
  const input="min-w-0 w-full rounded-xl border-2 border-black p-3 bg-white";
  const button="rounded-full bg-petepet-primary text-white px-4 py-2 font-bold disabled:opacity-50";
- function download(){
-   const blob=new Blob([JSON.stringify({pet,events:c.rows},null,2)],{type:"application/json"});
+ function download(name:string,content:string,type:string){
+   const blob=new Blob([content],{type});
    const a=document.createElement("a");
-   a.href=URL.createObjectURL(blob); a.download="pet-history.json"; a.click();
+   a.href=URL.createObjectURL(blob); a.download=name; a.click();
    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
  }
  return <section className="mx-auto mt-6 max-w-6xl rounded-[28px] border-2 border-black bg-petepet-mint p-5 shadow-[0_5px_0_#202020]">
@@ -35,7 +35,8 @@ export function Care({pet}:{pet:PetProfile}){
  <label>Calendar <input className="rounded-lg p-2" type="date" value={day} onChange={e=>setDay(e.target.value)}/></label>
  <button onClick={()=>setDay("")}>All dates</button>
  <button disabled={c.busy} onClick={c.refresh}>Refresh</button>
- <button disabled={c.busy||!!c.error} onClick={download}>Export history</button></div>
+ <button disabled={c.busy||!!c.error} onClick={()=>download("pet-history.json",JSON.stringify({pet,events:c.rows},null,2),"application/json")}>Export history</button>
+ <button disabled={c.busy||!!c.error} onClick={()=>download("expenses.csv",expenseCsv(c.rows),"text/csv")}>Expenses CSV</button></div>
  <div className="mt-3 max-h-80 space-y-2 overflow-auto">
  {!c.busy&&!c.error&&!c.rows.length&&<p>No care recorded yet. Start with a meal or a vet visit.</p>}
  {[...c.pending,...c.done].filter(r=>localMinute(new Date(r.completed_at||r.due_at)).startsWith(day)).map(r=>
@@ -44,6 +45,9 @@ export function Care({pet}:{pet:PetProfile}){
  <p>{r.title} {r.amount} {careUnits[r.kind]}</p>
  <p>{new Date(r.completed_at||r.due_at).toLocaleString()}</p>
  {!r.completed_at&&<div className="mt-2 flex flex-wrap gap-3"><button disabled={c.busy} className={button} onClick={()=>{if(window.confirm("Confirm completed now: "+r.title+"?"))void c.update(r)}}>Complete</button>
- <button disabled={c.busy} onClick={()=>c.update(r,30)}>Snooze 30 min</button></div>}
+ <button disabled={c.busy} onClick={()=>c.update(r,30)}>Snooze 30 min</button>
+ <details className="w-full"><summary className="cursor-pointer">Add to calendar</summary>
+ <p className="text-sm">Download and import a reminder. Later edits won’t sync. Check alerts in your calendar.</p>
+ {([0,1,3,7] as const).map(n=><button className="mr-3 underline" key={n} onClick={()=>download("pet-care.ics",calendarEntry(r,n),"text/calendar")}>{n?n+"d before":"At due time"}</button>)}</details></div>}
  </article>)}</div></div></div></section>
 }

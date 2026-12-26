@@ -24,7 +24,7 @@ const MOOD_ASSETS: Record<
   { source: ImageSourcePropType; bubble: string }
 > = {
   peeking: {
-    source: require("../assets/images/cat-peeking-wall.webp"),
+    source: require("../assets/icon.png"),
     bubble: "Typing carefully? I'm watching.",
   },
   covering: {

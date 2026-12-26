@@ -41,3 +41,4 @@ All visual assets in this repository are either **user-provided original brand a
 
 - All sourced images were downloaded locally, rotated/resized (<= 720px max side where applicable), and converted to optimized WebP.
 - No watermarked images, no external hotlinks, and no NC (NonCommercial) or ND (NoDerivatives) assets are included.
+Correction for item 17. Fresh cat litter is a litter tray photo. It has been removed from the login, recovery and registration interfaces.

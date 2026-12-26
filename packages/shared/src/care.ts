@@ -6,6 +6,25 @@ export const careUnits: Record<string,string> = {
   Activity:"min", Training:"", Habitat:"", Expense:"INR", Memory:"", Task:""
 };
 
+export function expenseCsv(rows:CareEvent[]) {
+  const cells=rows.filter(r=>r.kind==="Expense" && r.completed_at).map(r=>{
+    let title=r.title.replace(/[\r\n\t]+/g," ").replace(/"/g,'""');
+    if(/^\s*[=+@-]/.test(title)) title="'"+title;
+    return [r.completed_at,'"'+title+'"',r.amount].join(",");
+  });
+  return ["Completed UTC,Description,INR",...cells].join("\r\n");
+}
+
+export function calendarEntry(row:CareEvent, leadDays:0|1|3|7) {
+  const stamp=(d:Date)=>d.toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//PetePet//Care//EN",
+    "BEGIN:VEVENT","UID:"+row.id+"@petepet","DTSTAMP:"+stamp(new Date()),
+    "DTSTART:"+stamp(new Date(row.due_at)),"SUMMARY:PetePet - "+row.kind,
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Pet care reminder",
+    "TRIGGER:"+(leadDays?"-P"+leadDays+"D":"PT0S"),"END:VALARM",
+    "END:VEVENT","END:VCALENDAR",""].join("\r\n");
+}
+
 export function localMinute(date = new Date()) {
   return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
 }

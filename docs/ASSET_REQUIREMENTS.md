@@ -77,3 +77,4 @@ Use lowercase kebab-case with optional size suffix:
 - `petepet-mark-1024.png`
 - `species-dog-avatar.webp`
 - `onboarding-health-tracking.svg`
+The existing cat-peeking-wall.webp is a litter tray. Use the original brand cat until a licensed peeking cat is available.

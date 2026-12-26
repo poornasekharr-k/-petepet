@@ -79,6 +79,11 @@ body {
   animation: petepet-paw-burst 750ms ease-out forwards;
 }
 
+@media print {
+  body:has(> .pet-print) > :not(.pet-print) { display: none !important; }
+  .pet-print { position: static; max-height: none; overflow: visible; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .petepet-splash-enter,
   .petepet-sticker-enter,

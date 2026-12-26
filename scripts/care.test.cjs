@@ -14,3 +14,11 @@ test("calendar preserves local minutes and totals completed expenses only",()=>{
  assert.equal(s.today,2);
  assert.equal(s.pending.length,1);
 });
+test("calendar omits private notes and CSV escapes formulas",()=>{
+ const {calendarEntry,expenseCsv}=require("@petepet/shared");
+ const row={...careDraft("Expense",'=SUM(2,3)',time,"20",true),id:"test"};
+ assert.match(expenseCsv([row]),/"'=SUM/);
+ const ics=calendarEntry(row,7);
+ assert.match(ics,/TRIGGER:-P7D/);
+ assert.ok(!ics.includes(row.title));
+});

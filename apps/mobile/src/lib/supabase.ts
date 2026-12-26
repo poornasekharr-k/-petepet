@@ -116,6 +116,7 @@ export function getMobileSupabaseClient(): SupabaseClient | null {
     client = createClient(url, publishableKey, {
       auth: {
         storage: secureStorageAdapter,
+        flowType: "pkce",
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: false,

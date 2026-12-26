@@ -63,8 +63,8 @@ export default function ForgotPasswordPage() {
       <section className="mx-auto my-auto w-full max-w-lg space-y-6 rounded-[28px] border-2 border-petepet-ink bg-petepet-cream p-7 shadow-[0_8px_0_#202020]">
         <div className="flex items-center gap-4">
           <img
-            src="/images/cat-peeking-wall.webp"
-            alt="Cat peeking"
+            src="/icons/app-icon-1024.png"
+            alt="PetePet's staring cat"
             className="h-16 w-16 rounded-2xl border-2 border-petepet-ink object-cover"
           />
           <PetSpeechBubble text="Forgot the secret treat word?" tailPosition="left" />
