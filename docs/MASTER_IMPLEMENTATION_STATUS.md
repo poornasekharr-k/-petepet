@@ -62,4 +62,5 @@ Production build, typecheck, 10 local tests and Android/iOS exports passed with 
 - [x] Android and iOS Expo exports completed successfully.
 - [x] Core `public.pets` and `public.care_events` migrations resolve live and deny anonymous reads with RLS.
 - [ ] The 20261226170000 pet-life migration was not visible live and remains external to CLI verification.
+- [x] The 20261226170000 pet-life migration is rerunnable and passed isolated PGlite execution twice, including RLS/storage/assignment checks.
 - [ ] Dedicated-account email, Google, Storage, two-account CRUD and mobile device tests remain credential-dependent.

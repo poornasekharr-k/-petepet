@@ -19,6 +19,7 @@ grant select,insert,update,delete on storage.objects to authenticated;`);
 for(const file of fs.readdirSync('supabase/migrations').filter(f=>f.endsWith('.sql')).sort()){
  try{await sql(fs.readFileSync('supabase/migrations/'+file,'utf8'))}catch(e){throw Error(file+' '+e.message+' '+e.position)}
 }
+await sql(fs.readFileSync('supabase/migrations/20261226170000_pet_life.sql','utf8'));
 const [a,b,c]=Array.from({length:3},()=>crypto.randomUUID());
 const as=id=>sql(`reset role;set role authenticated;set request.jwt.claim.sub='${id}'`);
 for(const id of [a,b,c])await sql(`insert into auth.users values('${id}','${id}@example.invalid','{}')`);
