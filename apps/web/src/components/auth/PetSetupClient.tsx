@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import {
   APP_INFO,
+  saveDisplayName,
   AUTH_ROUTES,
   COMMON_BREEDS,
   PET_SPECIES,
@@ -36,6 +37,8 @@ interface PetSetupClientProps {
 
 export function PetSetupClient({ fullName, email }: PetSetupClientProps) {
   const router = useRouter();
+  const [accountMessage,setAccountMessage]=useState("");
+  const [savingName,setSavingName]=useState(false);
   const [pets, setPets] = useState<PetProfile[]>([]);
   const [activePetId, setActivePetId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -437,6 +440,26 @@ export function PetSetupClient({ fullName, email }: PetSetupClientProps) {
           {signingOut ? "Signing out..." : "Log Out"}
         </InteractiveButton>
       </header>
+      <details className="mx-auto mt-4 max-w-6xl">
+        <summary className="cursor-pointer break-words font-bold">Hello, {displayName} · Account</summary>
+        <form className="mt-3 flex flex-wrap gap-3" onSubmit={async event=>{
+          event.preventDefault();
+          const form=event.currentTarget;
+          const value=String(new FormData(form).get("displayName"));
+          setSavingName(true);
+          try{
+            await saveDisplayName(getSupabaseBrowserClient(),value);
+            setAccountMessage("Name saved.");
+            router.refresh();
+          }catch(e){setAccountMessage(e instanceof Error?e.message:"Could not update profile.")}
+          finally{setSavingName(false)}
+        }}>
+          <input className="min-w-0 rounded-xl border-2 border-black p-2" required maxLength={80} aria-label="Display name" name="displayName" defaultValue={fullName}/>
+          <button disabled={savingName} className="rounded-full bg-petepet-primary px-4 py-2 text-white">Save name</button>
+          <a className="p-2 underline" href={AUTH_ROUTES.resetPassword}>Change password</a>
+        </form>
+        <p role="status">{accountMessage}</p>
+      </details>
       {activePets.filter(p=>p.id===activePetId).map(p=><Care key={p.id} pet={p}/>)}
       {activePets.filter(p=>p.id===activePetId).map(p=><Mira key={p.id} species={p.species}/>)}
 

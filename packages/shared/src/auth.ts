@@ -1,4 +1,33 @@
 import type { AuthValidationResult } from "@petepet/types";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+export async function googleProviderIssue({url,publishableKey}:{url:string;publishableKey:string}) {
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),8000);
+  try{
+    const response=await fetch(url.replace(/\/$/,"")+"/auth/v1/settings",{
+      headers:{apikey:publishableKey},signal:controller.signal
+    });
+    if(!response.ok) throw Error();
+    const settings=await response.json();
+    return settings.external?.google===true ? null : "Google sign-in is unavailable. Please use email and password.";
+  }catch{
+    return "Could not check Google sign-in. Check your connection and try again.";
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+export async function saveDisplayName(client:SupabaseClient|null, value:string){
+  const name=value.trim();
+  if(!name || name.length>80) throw Error("Enter a name of 1 to 80 characters.");
+  const account=await client?.auth.getUser();
+  if(!client || !account?.data.user)throw Error("Sign in again before changing your name.");
+  const result=await client.from("profiles").update({full_name:name})
+    .eq("id",account.data.user.id).select("full_name").single();
+  if(result.error || result.data?.full_name!==name)throw Error("Could not confirm the profile change. Check your connection.");
+  return name;
+}
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

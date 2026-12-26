@@ -14,6 +14,7 @@ import { useRouter } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 import {
   AUTH_ROUTES,
+  saveDisplayName,
   COMMON_BREEDS,
   PET_SPECIES,
   mapPet,
@@ -30,7 +31,9 @@ export default function MobilePetSetupScreen() {
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [photoType, setPhotoType] = useState("image/jpeg");
   const router = useRouter();
-  const { user, profile, loading, signOut } = useAuth();
+  const { user, profile, loading, signOut, refreshProfile } = useAuth();
+  const [accountName,setAccountName]=useState<string|null>(null);
+  const [savingName,setSavingName]=useState(false);
   const [pets, setPets] = useState<PetProfile[]>([]);
   const [activePetId, setActivePetId] = useState<string | null>(null);
   const [registering, setRegistering] = useState(false);
@@ -434,6 +437,22 @@ export default function MobilePetSetupScreen() {
           </Pressable>
         </View>
 
+        <Pressable className="py-3" onPress={()=>setAccountName(accountName===null?profile?.fullName??"":null)}>
+          <Text className="font-jakarta-bold">Hello, {profile?.fullName || "human"} · Account</Text>
+        </Pressable>
+        {accountName!==null&&<View className="gap-3">
+          <TextInput accessibilityLabel="Display name" maxLength={80} className="rounded-xl border-2 bg-white p-3" value={accountName} onChangeText={setAccountName}/>
+          <Pressable disabled={savingName} className="rounded-full bg-petepet-primary p-3" onPress={async()=>{
+            setSavingName(true);
+            try{
+              await saveDisplayName(getMobileSupabaseClient(),accountName);
+              await refreshProfile();
+              setAccountName(null);
+            }catch(e){Alert.alert("Profile",e instanceof Error?e.message:"Could not update profile.")}
+            finally{setSavingName(false)}
+          }}><Text className="text-center text-white">{savingName?"Saving…":"Save name"}</Text></Pressable>
+          <Pressable className="p-2" onPress={()=>router.push(AUTH_ROUTES.resetPassword)}><Text>Change password</Text></Pressable>
+        </View>}
         <View className="mt-5 rounded-[28px] border-2 border-petepet-ink bg-white p-5">
           <Text className="text-xs font-bold uppercase text-petepet-primary">
             Step {step + 1} of 9

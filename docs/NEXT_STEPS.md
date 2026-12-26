@@ -15,3 +15,5 @@
 - The December 25 pets migration has been applied via SQL Editor. Do not rerun it for a 401 from an anonymous request.
 - Profile grants are present. Verify production and native redirects in DEPLOYMENT.md before email testing.
 - Run the live tests described in supabase/README.md with two dedicated accounts, then verify photo rendering, editing, active switching after restart, archive restoration and deletion on web and a mobile device.
+
+Verify repeat schedules against two confirmed accounts. Check single occurrence rescheduling, conflicting completion and a duplicate batch. Confirm edited display names after a new session. Continue with scheduler delivery and shared-care permissions.

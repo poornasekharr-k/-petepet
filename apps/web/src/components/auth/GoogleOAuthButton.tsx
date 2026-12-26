@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AUTH_ROUTES } from "@petepet/shared";
+import { AUTH_ROUTES, googleProviderIssue } from "@petepet/shared";
+import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import { InteractiveButton } from "@/components/pet";
 
@@ -24,6 +25,12 @@ export function GoogleOAuthButton({
     }
 
     setLoading(true);
+    const issue=await googleProviderIssue(getSupabasePublicConfig());
+    if(issue){
+      setLoading(false);
+      onError?.(issue);
+      return;
+    }
     const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(AUTH_ROUTES.petSetup)}`;
 
     const { error } = await supabase.auth.signInWithOAuth({

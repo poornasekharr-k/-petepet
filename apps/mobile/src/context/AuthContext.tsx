@@ -10,6 +10,7 @@ import * as AuthSession from "expo-auth-session";
 import * as WebBrowser from "expo-web-browser";
 import type { Session, User } from "@supabase/supabase-js";
 import type { UserProfile } from "@petepet/types";
+import { googleProviderIssue } from "@petepet/shared";
 import {
   getMobileSupabaseClient,
   getMobileSupabaseConfig,
@@ -43,12 +44,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from("profiles")
       .select("id, full_name, email, avatar_url, created_at, updated_at")
       .eq("id", activeUser.id)
       .maybeSingle();
 
+    if(error){
+      setProfile(null);
+      return;
+    }
     if (data) {
       setProfile({
         id: data.id,
@@ -70,7 +75,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const { data: upserted } = await supabase
       .from("profiles")
-      .upsert({
+      .insert({
         id: activeUser.id,
         full_name: fallbackName,
         email: activeUser.email ?? null,
@@ -143,6 +148,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       };
     }
 
+    const issue=await googleProviderIssue(getMobileSupabaseConfig());
+    if(issue)return {error:issue};
     const redirectTo = AuthSession.makeRedirectUri({
       scheme: "petepet",
       path: "auth/callback",

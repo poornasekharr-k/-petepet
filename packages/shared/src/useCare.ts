@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CareEvent } from "@petepet/types";
-import { careDraft, careSummary, localMinute } from "./care";
+import { careDraft, careSummary, localMinute, localInstant, occurrences, type Schedule } from "./care";
 
 export function useCare(client:SupabaseClient|null, petId:string) {
   const [rows,setRows]=useState<CareEvent[]>([]);
   const [kind,setKind]=useState("Meal");
+  const [schedule,setSchedule]=useState<Schedule>("Once");
   const [title,setTitle]=useState("");
   const [when,setWhen]=useState(()=>localMinute());
   const [value,setValue]=useState("");
@@ -35,20 +36,23 @@ export function useCare(client:SupabaseClient|null, petId:string) {
   function save(done:boolean){
     return perform(async()=>{
       const draft=careDraft(kind,title,when,value,done);
-      const result=await client?.from("care_events").insert({...draft,pet_id:petId}).select("id").single();
-      if(!result?.data)throw Error("Save unconfirmed or duplicate. Refresh and check history before retrying.");
+      const batch=occurrences(draft,schedule).map(item=>({...item,pet_id:petId}));
+      const result=await client?.from("care_events").insert(batch).select("id");
+      if(result?.data?.length!==batch.length)throw Error("Save unconfirmed or duplicate. Refresh and check history before retrying.");
+      setSchedule("Once");
       setTitle(""); setValue(""); setWhen(localMinute());
       await load();
     });
   }
-  function update(row:CareEvent,minutes=0){
+  function update(row:CareEvent,change:number|string=0){
     return perform(async()=>{
-      const patch=minutes?{due_at:new Date(Math.max(Date.now(),Date.parse(row.due_at))+minutes*60000).toISOString()}:{completed_at:new Date().toISOString()};
+      const patch=typeof change==="string"?{due_at:localInstant(change)}:
+        change?{due_at:new Date(Math.max(Date.now(),Date.parse(row.due_at))+change*60000).toISOString()}:{completed_at:new Date().toISOString()};
       const result=await client?.from("care_events").update(patch).eq("pet_id",petId)
         .eq("id",row.id).eq("updated_at",row.updated_at).is("completed_at",null).select("id").single();
       await load();
       if(!result?.data)throw Error("Change unconfirmed. Check current history.");
     });
   }
-  return {rows,...careSummary(rows),kind,setKind,title,setTitle,when,setWhen,value,setValue,error,busy,save,update,refresh:()=>perform(load)};
+  return {rows,...careSummary(rows),schedule,setSchedule,kind,setKind,title,setTitle,when,setWhen,value,setValue,error,busy,save,update,refresh:()=>perform(load)};
 }

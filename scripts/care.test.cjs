@@ -22,3 +22,21 @@ test("calendar omits private notes and CSV escapes formulas",()=>{
  assert.match(ics,/TRIGGER:-P7D/);
  assert.ok(!ics.includes(row.title));
 });
+test("finite schedules preserve local time and cannot bulk-confirm care",()=>{
+ const {occurrences,localInstant}=require("@petepet/shared");
+ const draft=careDraft("Meal","Dinner","2026-12-29T19:00","",false);
+ const daily=occurrences(draft,"Daily × 7");
+ assert.equal(daily.length,7);
+ assert.equal(localMinute(new Date(daily[6].due_at)),"2027-01-04T19:00");
+ assert.equal(occurrences(draft,"Weekly × 4")[3].due_at,localInstant("2027-01-19T19:00"));
+ assert.throws(()=>occurrences({...draft,completed_at:draft.due_at},"Daily × 7"));
+ assert.throws(()=>localInstant(""));
+});
+test("weekly totals distinguish missing observations from logged activity",()=>{
+ const {weeklyActivity}=require("@petepet/shared");
+ const row=careDraft("Activity","Walk",time,"15.25",true);
+ const week=weeklyActivity([row,row,{...row,completed_at:null}],new Date(time));
+ assert.equal(week.length,7);
+ assert.equal(week[5].minutes,null);
+ assert.equal(week[6].minutes,30.5);
+});

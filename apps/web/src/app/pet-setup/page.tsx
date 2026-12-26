@@ -19,7 +19,7 @@ export default async function PetSetupPage() {
     redirect(AUTH_ROUTES.login);
   }
 
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from("profiles")
     .select("full_name, email")
     .eq("id", user.id)
@@ -32,8 +32,8 @@ export default async function PetSetupPage() {
         ? user.user_metadata.name
         : "";
 
-  if (!profile) {
-    await supabase.from("profiles").upsert({
+  if (!profile && !error) {
+    await supabase.from("profiles").insert({
       id: user.id,
       full_name: metaName,
       email: user.email ?? null,

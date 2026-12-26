@@ -69,3 +69,6 @@ All checks executed on 2026-12-25:
 - [x] Added creative nine-step web pet registration and pet management
 - [x] Added mobile pet registration, photo selection and pet management
 - [x] Prepared vaccination-history JSON storage for future reminder modules
+
+## Scheduling and account milestone
+Web and Expo support one-time, seven daily or four weekly entries in one database request, single-event rescheduling and weekly activity totals. Weight history is available on web. Both clients edit profile names, link to password management and check Google provider availability before redirect. Profile read failures no longer trigger fallback writes.

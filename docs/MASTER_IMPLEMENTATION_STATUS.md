@@ -37,3 +37,9 @@ Last checked 2026-12-26. See TESTING.md and DEPLOYMENT.md for repeatable checks.
 
 Verify Supabase URL settings in the authorized dashboard and complete Google provider configuration. Use isolated email accounts for sign-in checks. Set Gemini credentials only in server configuration after confirming free-tier access. Authenticate Expo and verify free build allowance and signing credentials.
 GitHub Actions run 51935149347 passed on 4169beb. Both Vercel projects reached Ready. Repeated all six browser widths and visually verified the original cat on production login.
+
+## Scheduling and account milestone
+2840ba2 reached Ready on both services. GitHub Actions 51935540972 succeeded. All six viewport tests passed after a transient network disconnect. Production sent the expected web origin on API responses, health returned 200 and signed-out pets, account and MIRA requests returned 401.
+
+Added finite daily and weekly scheduling, per-entry rescheduling, weekly activity summaries, recent weight comparisons, owner name editing and a provider check. Eight local tests passed, one credential-dependent case skipped. Type checks and production builds passed. The shared Google check returned the expected email fallback against live settings. The Supabase CLI has no login. No persistent notification delivery or authenticated UI verification claimed.
+Android and iOS exports passed after excluding unrelated browser reports and web/server files from Metro scanning on OneDrive.

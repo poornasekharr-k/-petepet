@@ -29,6 +29,46 @@ export function localMinute(date = new Date()) {
   return new Date(date.getTime()-date.getTimezoneOffset()*60000).toISOString().slice(0,16);
 }
 
+export function localInstant(when:string) {
+  const date=new Date(when);
+  if(!Number.isFinite(date.getTime()) || localMinute(date)!==when)
+    throw Error("Use a valid local date and time, YYYY-MM-DDTHH:mm.");
+  return date.toISOString();
+}
+
+export const schedules = ["Once","Daily × 7","Weekly × 4"] as const;
+export type Schedule = typeof schedules[number];
+
+export function occurrences(draft:ReturnType<typeof careDraft>, schedule:Schedule){
+  if(!schedules.includes(schedule)) throw Error("Choose a supported schedule.");
+  if(schedule==="Once") return [draft];
+  if(draft.completed_at) throw Error("Log each completion separately.");
+  const first=new Date(draft.due_at);
+  const daily=schedule==="Daily × 7";
+  return Array.from({length:daily?7:4},(_,i)=>{
+    const date=new Date(first);
+    date.setDate(first.getDate()+i*(daily?1:7));
+    if(date.getHours()!==first.getHours() || date.getMinutes()!==first.getMinutes())
+      throw Error("A clock change skips this time. Choose a different time.");
+    return {...draft,due_at:date.toISOString()};
+  });
+}
+
+export function weeklyActivity(rows:CareEvent[],now=new Date()){
+  const totals=new Map<string,number>();
+  for(const row of rows){
+    if(row.kind!=="Activity" || !row.completed_at || !row.amount)continue;
+    const day=localMinute(new Date(row.completed_at)).slice(0,10);
+    totals.set(day,(totals.get(day)??0)+Math.round(row.amount*100));
+  }
+  return Array.from({length:7},(_,i)=>{
+    const date=new Date(now);
+    date.setDate(now.getDate()+i-6);
+    const day=localMinute(date).slice(0,10);
+    return {day,minutes:totals.has(day)?totals.get(day)!/100:null};
+  });
+}
+
 export function careDraft(kind:string, title:string, when:string, value:string, done:boolean) {
   const date = new Date(when);
   const amount = careUnits[kind] ? Number(value) : null;
