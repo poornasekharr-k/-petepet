@@ -28,6 +28,7 @@
     "clean": "node -e \"const fs=require('fs'),p=['packages/types/dist','packages/shared/dist','apps/server/dist','apps/web/.next','apps/mobile/.expo']; for(const d of p){fs.rmSync(d,{recursive:true,force:true});}\""
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@playwright/test": "^1.66.1",
     "typescript": "5.9.3"
   }

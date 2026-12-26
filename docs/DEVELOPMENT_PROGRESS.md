@@ -69,6 +69,11 @@ All checks executed on 2026-12-25:
 - [x] Added creative nine-step web pet registration and pet management
 - [x] Added mobile pet registration, photo selection and pet management
 - [x] Prepared vaccination-history JSON storage for future reminder modules
+- [x] Hardened the migration with an independent pet updated-at trigger and PostgREST schema reload
+- [x] Ran isolated PostgreSQL/RLS/storage authorization test successfully
+- [x] Confirmed exact configured Supabase project ref: `eokzmqwaoousmhmgcsrn`
+- [x] Live `public.pets` is resolved: anonymous REST reads are denied with `42501`, confirming RLS prevents unauthenticated access
+- [ ] Live two-user registration, editing, photo upload and deletion testing requires dedicated verified accounts
 
 ## Scheduling and account milestone
 Web and Expo support one-time, seven daily or four weekly entries in one database request, single-event rescheduling and weekly activity totals. Weight history is available on web. Both clients edit profile names, link to password management and check Google provider availability before redirect. Profile read failures no longer trigger fallback writes.
