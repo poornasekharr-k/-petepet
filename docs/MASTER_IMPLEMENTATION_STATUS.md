@@ -9,3 +9,4 @@
 Applied 20261226120000 through the SQL editor. No Supabase CLI migration history table was present. In a rolled back transaction two synthetic authenticated identities were used. The second saw 0 pets, 1 profile, 0 care rows and 0 photo objects. Anonymous care SELECT was false. Real login and Storage API tests remain pending.
 Local checks passed for typecheck, build and Expo exports on both platforms. Node tests passed four and skipped one.
 Vercel projects created. Next action is to verify deployments after GitHub sync.
+Web production returned 200 with 307 protected redirect. API entry fixed after HTTP 500. MIRA text integration awaiting provider. Five local tests passed, one live login test skipped. Recheck production after push.

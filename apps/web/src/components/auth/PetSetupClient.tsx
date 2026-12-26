@@ -1,5 +1,6 @@
 "use client";
 import { Care } from "./Care";
+import { Mira } from "./Mira";
 
 import { ChangeEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -436,6 +437,7 @@ export function PetSetupClient({ fullName, email }: PetSetupClientProps) {
         </InteractiveButton>
       </header>
       {activePets.filter(p=>p.id===activePetId).map(p=><Care key={p.id} pet={p}/>)}
+      {activePets.filter(p=>p.id===activePetId).map(p=><Mira key={p.id} species={p.species}/>)}
 
       <section className="mx-auto grid max-w-6xl grid-cols-1 gap-6 py-8 lg:grid-cols-[240px_minmax(0,1fr)]">
         <aside className="rounded-[28px] border-2 border-petepet-ink bg-white p-4 shadow-[0_6px_0_#202020]">

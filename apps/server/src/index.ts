@@ -1,8 +1,7 @@
 import { loadServerEnv } from "./config/env";
-import { createApp } from "./app";
+import app from "./app";
 
 const env = loadServerEnv();
-const app = createApp(env);
 
 const server = app.listen(env.port, () => {
   console.log(

@@ -2,10 +2,11 @@ import express, { type NextFunction, type Request, type Response } from "express
 import cors from "cors";
 import { APP_INFO, HEALTH_ENDPOINT_PATH } from "@petepet/shared";
 import type { ApiErrorResponse } from "@petepet/types";
-import type { ServerEnv } from "./config/env";
+import {loadServerEnv, type ServerEnv} from "./config/env";
 import { createHealthRouter } from "./routes/health";
 import { createMeRouter } from "./routes/me";
 import { createPetsRouter } from "./routes/pets";
+import { createMiraRouter } from "./routes/mira";
 
 export function createApp(env: ServerEnv): express.Express {
   const app = express();
@@ -36,6 +37,7 @@ export function createApp(env: ServerEnv): express.Express {
 
   app.use("/api/me", createMeRouter(env));
   app.use("/api/pets", createPetsRouter(env));
+  app.use("/api/mira", createMiraRouter(env));
 
   app.use((_req: Request, res: Response<ApiErrorResponse>) => {
     res.status(404).json({
@@ -49,7 +51,7 @@ export function createApp(env: ServerEnv): express.Express {
 
   app.use(
     (err: unknown, _req: Request, res: Response<ApiErrorResponse>, _next: NextFunction) => {
-      console.error("[petepet-server] Unhandled error:", err);
+      console.error("[petepet-server] Request failed", err instanceof Error ? err.name : "Unknown");
       res.status(500).json({
         error: {
           code: "INTERNAL_SERVER_ERROR",
@@ -62,3 +64,5 @@ export function createApp(env: ServerEnv): express.Express {
 
   return app;
 }
+
+export default createApp(loadServerEnv());
