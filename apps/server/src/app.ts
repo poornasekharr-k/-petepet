@@ -5,6 +5,7 @@ import type { ApiErrorResponse } from "@petepet/types";
 import type { ServerEnv } from "./config/env";
 import { createHealthRouter } from "./routes/health";
 import { createMeRouter } from "./routes/me";
+import { createPetsRouter } from "./routes/pets";
 
 export function createApp(env: ServerEnv): express.Express {
   const app = express();
@@ -34,6 +35,7 @@ export function createApp(env: ServerEnv): express.Express {
   app.use(HEALTH_ENDPOINT_PATH, healthRouter);
 
   app.use("/api/me", createMeRouter(env));
+  app.use("/api/pets", createPetsRouter(env));
 
   app.use((_req: Request, res: Response<ApiErrorResponse>) => {
     res.status(404).json({

@@ -161,3 +161,18 @@ npm run clean            # Remove dist/.next/.expo build folders
 Live end-to-end verification requires the user's Supabase project and OAuth provider
 settings to remain configured locally. The next application module is multiple pet
 profiles; it is not pre-built in this repository.
+
+## Phase 4 — Multiple Pet Profiles
+
+The repository includes the implementation foundation for multiple pet profiles:
+
+- Owner-scoped Supabase `pets` table and RLS migration
+- Private `pet-photos` storage bucket policies
+- Nine-step web and mobile registration flows
+- Species, breed, age, sex, weight, photo, adoption, allergy, condition,
+  neutering and vaccination-history fields
+- Pet switching, archiving, editing and deletion
+- Server-side pet CRUD validation
+
+See [Supabase setup](supabase/README.md) for the database prerequisites and tests.
+The pets migration is live. Profile permissions and two-account verification remain pending.

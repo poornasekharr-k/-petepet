@@ -1,10 +1,9 @@
-# Supabase
+# PetePet database
 
-This directory holds database schema migrations and future Supabase configuration for **PetePet**.
+Apply timestamped migrations in order on a new project. The pets migration depends on Phase 3 profiles. Keep RLS enabled on profiles, pets and storage objects. The application uses a publishable key and a signed-in user. The authenticated role needs profile read, insert and update privileges subject to owner policies.
 
-## Phase 1 Status
+The private pet-photos bucket accepts JPEG, PNG, WebP, HEIC and HEIF up to 5 MiB. Object names follow owner UUID/pet UUID. The database stores the path. Clients request short-lived signed links.
 
-- No Supabase account, project, or API keys are required during Phase 1.
-- Migrations will be added under `supabase/migrations/` beginning in Phase 2 using timestamped SQL files (e.g., `YYYYMMDDHHMMSS_create_profiles.sql`).
-- All tables must enable Row Level Security (RLS) by default.
-- Never store `SUPABASE_SERVICE_ROLE_KEY` in `apps/web` or `apps/mobile`; keep it exclusively in `apps/server`.
+## Verification
+
+Build shared packages, then run `node --test scripts/pets.test.cjs` for validation and unit conversion tests. The live case is opt-in and restricted to the PetePet project. Use two distinct confirmed test accounts with no personal data. Supply PET_TEST_EMAIL_A, PET_TEST_PASSWORD_A, PET_TEST_EMAIL_B and PET_TEST_PASSWORD_B through the process environment. Never commit them. With PETEPET_LIVE set to 1, run `node --env-file=apps/server/.env --test scripts/pets.test.cjs`. The test creates temporary pets, changes the active selection, exercises private Storage and attempts cleanup in a finally block.

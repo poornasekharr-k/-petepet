@@ -2,9 +2,7 @@
 
 ## Current Status
 
-- **Active Phase:** Phase 3 — Real Authentication & User Account Management (Implemented; awaiting local Supabase credentials & Google OAuth provider config for live end-to-end verification)
-- **Last Updated:** 2026-12-25
-- **Updated By:** Google Antigravity
+Phase 4 is implemented with live profile permissions and account tests pending (2026-12-26).
 
 ---
 
@@ -55,3 +53,19 @@ All checks executed on 2026-12-25:
 - Confirmed existing local web and server listeners return the health, unauthorized, and protected-route responses expected for Phase 3.
 - Confirmed no hardcoded service-role, private-key, or API-key patterns were found in tracked-source scan results.
 - Publication remains pending only on remote destination and the user's GitHub authentication.
+
+---
+
+## Phase 4 — Multiple Pet Profiles
+
+- [ ] Live email verification and separate-user authorization test (interactive user action)
+- [x] Applied the pets migration through the PetePet dashboard and notified PostgREST. The catalog confirmed the table, active column, four pet policies, four storage policies and private bucket. Anonymous REST reads now return 401 instead of PGRST205.
+- [ ] The authenticated role lacks profile SELECT, INSERT and UPDATE. Active switching requires authorization to restore these permissions under owner RLS.
+- [x] Workspace type checks, production build, Android export and local pet validation tests passed. Two-account tests still need dedicated credentials.
+- [x] Added shared pet species, breed, weight, health and identity contracts
+- [x] Added owner-scoped `public.pets` table migration with RLS
+- [x] Added private `pet-photos` storage bucket and owner-folder storage policies
+- [x] Added server CRUD routes for `/api/pets`
+- [x] Added creative nine-step web pet registration and pet management
+- [x] Added mobile pet registration, photo selection and pet management
+- [x] Prepared vaccination-history JSON storage for future reminder modules

@@ -9,9 +9,15 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./useCare": {
+      "types": "./dist/useCare.d.ts",
+      "default": "./dist/useCare.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit"
@@ -21,5 +27,9 @@
   },
   "devDependencies": {
     "@petepet/config": "*"
+  },
+  "peerDependencies": {
+    "react": "19.3.0",
+    "@supabase/supabase-js": "^2.121.0"
   }
 }

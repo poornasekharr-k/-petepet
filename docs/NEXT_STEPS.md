@@ -11,7 +11,7 @@
    - Google OAuth on web and mobile.
 
 ## 2. Phase 4 (Module 2) — Multiple Pet Profiles
-Once Phase 3 is verified end-to-end:
-- Design & migrate `pets` table with RLS (owner-scoped via `auth.uid()`).
-- Build multi-pet registration & profile switcher on `/pet-setup` and mobile.
-- Source/integrate remaining species avatars (`bird`, `fish`, `small_mammal`, `reptile`, `amphibian`, `other`) and optional missing funny poses listed in `docs/ASSET_REQUIREMENTS.md`.
+
+- The December 25 pets migration has been applied via SQL Editor. Do not rerun it for a 401 from an anonymous request.
+- Obtain authorization for authenticated SELECT, INSERT and UPDATE on public.profiles. Check owner policies and RLS before applying any new grants through a timestamped migration.
+- Run the live tests described in supabase/README.md with two dedicated accounts, then verify photo rendering, editing, active switching after restart, archive restoration and deletion on web and a mobile device.
