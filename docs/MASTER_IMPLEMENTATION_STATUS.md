@@ -51,3 +51,15 @@ Android and iOS exports passed after excluding unrelated browser reports and web
 - [ ] Verify email and reset links with dedicated inboxes on their requesting devices. Confirm two-account Storage HTTP isolation before treating signed file operations as verified.
 Care Autopilot milestone — English rules, preview and explicit confirmation are implemented on web and mobile. Both parser tests passed. Signed-in batch persistence remains unverified. All six production browser checks passed at 7665102 including the disabled Google provider fallback.
 Production build, typecheck, 10 local tests and Android/iOS exports passed with Autopilot. Extended opt-in tests for batch rollback, archived pets and concurrent medication completion. This live case is still skipped.
+
+## 2026-12-26 autonomous audit
+
+- [x] Replaced deprecated Next.js middleware convention with `src/proxy.ts`.
+- [x] Updated shared library/server TypeScript module resolution to Node16.
+- [x] Removed the four reported TypeScript deprecation diagnostics.
+- [x] Production web smoke suite passed at 360, 390, 768, 1366, 1440 and 1920 pixels.
+- [x] Production API health returned 200; account and pets routes returned 401 without credentials.
+- [x] Android and iOS Expo exports completed successfully.
+- [x] Core `public.pets` and `public.care_events` migrations resolve live and deny anonymous reads with RLS.
+- [ ] The 20261226170000 pet-life migration was not visible live and remains external to CLI verification.
+- [ ] Dedicated-account email, Google, Storage, two-account CRUD and mobile device tests remain credential-dependent.

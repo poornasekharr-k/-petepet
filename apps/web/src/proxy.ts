@@ -6,7 +6,7 @@ import { getSupabasePublicConfig } from "@/lib/supabase/config";
 const PROTECTED_PREFIXES = [AUTH_ROUTES.petSetup];
 const AUTH_ONLY_PATHS: readonly string[] = [AUTH_ROUTES.login, AUTH_ROUTES.signup];
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isProtected = PROTECTED_PREFIXES.some((prefix) => pathname.startsWith(prefix));
   const isAuthOnly = AUTH_ONLY_PATHS.includes(pathname);

@@ -18,3 +18,12 @@
 
 Verify repeat schedules against two confirmed accounts. Check single occurrence rescheduling, conflicting completion and a duplicate batch. Confirm edited display names after a new session. Continue with scheduler delivery and shared-care permissions.
 Run a signed-in household note across two pets and verify both timelines after switching. Test conflicting entries and stale household data before expanding the command vocabulary.
+
+## 2026-12-26 autonomous audit
+
+- Completed full local typecheck, production build, Node test suite and Android/iOS exports.
+- Completed public production browser checks at all six documented widths.
+- Migrated the Next 16 proxy convention and modernized TypeScript module resolution.
+- Recheck `supabase/migrations/20261226170000_pet_life.sql` against the live project only after verifying that it is not already applied.
+- Complete two-dedicated-account email/Storage CRUD and Google callbacks.
+- Authenticate EAS separately for signed APK/AAB or IPA builds.
