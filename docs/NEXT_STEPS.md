@@ -17,3 +17,4 @@
 - Run the live tests described in supabase/README.md with two dedicated accounts, then verify photo rendering, editing, active switching after restart, archive restoration and deletion on web and a mobile device.
 
 Verify repeat schedules against two confirmed accounts. Check single occurrence rescheduling, conflicting completion and a duplicate batch. Confirm edited display names after a new session. Continue with scheduler delivery and shared-care permissions.
+Run a signed-in household note across two pets and verify both timelines after switching. Test conflicting entries and stale household data before expanding the command vocabulary.

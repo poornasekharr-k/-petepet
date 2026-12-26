@@ -72,3 +72,6 @@ All checks executed on 2026-12-25:
 
 ## Scheduling and account milestone
 Web and Expo support one-time, seven daily or four weekly entries in one database request, single-event rescheduling and weekly activity totals. Weight history is available on web. Both clients edit profile names, link to password management and check Google provider availability before redirect. Profile read failures no longer trigger fallback writes.
+
+## Care Autopilot
+Added a deterministic English note parser on both clients. It resolves active pets by unique name, previews proposed entries and inserts the reviewed batch only after confirmation. It handles fresh water as a task rather than measured consumption. Unsupported actions fail the entire preview. This feature does not call Gemini.

@@ -460,7 +460,7 @@ export function PetSetupClient({ fullName, email }: PetSetupClientProps) {
         </form>
         <p role="status">{accountMessage}</p>
       </details>
-      {activePets.filter(p=>p.id===activePetId).map(p=><Care key={p.id} pet={p}/>)}
+      {activePets.filter(p=>p.id===activePetId).map(p=><Care key={p.id} pet={p} household={activePets}/>)}
       {activePets.filter(p=>p.id===activePetId).map(p=><Mira key={p.id} species={p.species}/>)}
 
       <section className="mx-auto grid max-w-6xl grid-cols-1 gap-6 py-8 lg:grid-cols-[240px_minmax(0,1fr)]">

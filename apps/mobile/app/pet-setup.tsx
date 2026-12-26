@@ -488,7 +488,7 @@ export default function MobilePetSetupScreen() {
             </Text>
           )}
 
-          {pets.filter(p=>!p.isArchived && p.id===activePetId).map(p=><Care key={p.id} pet={p}/>)}
+          {pets.filter(p=>!p.isArchived && p.id===activePetId).map(p=><Care key={p.id} pet={p} household={pets}/>)}
           {step === 0 && (
             <View className="mt-4 flex-row flex-wrap gap-2">
               {PET_SPECIES.map((item) => (

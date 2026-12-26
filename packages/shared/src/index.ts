@@ -5,3 +5,4 @@ export * from "./personality";
 export * from "./pets";
 
 export * from "./care";
+export * from "./autopilot";

@@ -122,6 +122,57 @@ test(
     const bytes = readFileSync("assets/animals/errors/shocked-cat.webp");
     try {
       assert.equal(created.length, 2);
+      const care = a.client.from("care_events");
+      const otherCare = b.client.from("care_events");
+      const due = new Date().toISOString();
+      const batch = ["Meal", "Vaccination", "Medication", "Expense"].map(
+        (kind) => ({
+          kind,
+          pet_id: id,
+          title: "Synthetic " + kind,
+          due_at: due,
+          amount: kind === "Expense" ? 10 : null,
+        }),
+      );
+      const events = ok(await care.insert(batch).select("*"));
+      assert.equal(events.length, batch.length);
+      assert.deepEqual(ok(await otherCare.select("id").eq("pet_id", id)), []);
+      assert.deepEqual(
+        ok(
+          await otherCare
+            .update({ completed_at: due })
+            .eq("pet_id", id)
+            .select("id"),
+        ),
+        [],
+      );
+      assert.deepEqual(
+        ok(await otherCare.delete().eq("pet_id", id).select("id")),
+        [],
+      );
+      assert.ok(
+        (await otherCare.insert({ ...batch[0], title: "Cross-owner test" }))
+          .error,
+      );
+      const medication = events.find((row) => row.kind === "Medication");
+      const complete = () =>
+        care
+          .update({ completed_at: due })
+          .eq("id", medication.id)
+          .eq("updated_at", medication.updated_at)
+          .is("completed_at", null)
+          .select("id");
+      const results = await Promise.all([complete(), complete()]);
+      assert.equal(results.map(ok).flat().length, 1);
+      const conflict = await care.insert([
+        { ...batch[0], title: "Rollback test" },
+        batch[0],
+      ]);
+      assert.equal(conflict.error?.code, "23505");
+      assert.equal(
+        ok(await care.select("id").eq("pet_id", id)).length,
+        batch.length,
+      );
       ok(
         await rows.update({ name: "QA edited" }).eq("id", id).select().single(),
       );
@@ -160,6 +211,23 @@ test(
       );
       ok(await a.photos.upload(path, bytes, { contentType: "image/webp" }));
       ok(await a.photos.download(path));
+      ok(
+        await rows
+          .update({ is_archived: true })
+          .eq("id", id)
+          .select("id")
+          .single(),
+      );
+      assert.ok(
+        (await care.insert({ ...batch[0], title: "Archived test" })).error,
+      );
+      ok(
+        await rows
+          .update({ is_archived: false })
+          .eq("id", id)
+          .select("id")
+          .single(),
+      );
       assert.ok((await b.photos.download(path)).error);
       assert.ok((await b.photos.createSignedUrl(path, 60)).error);
       assert.ok(

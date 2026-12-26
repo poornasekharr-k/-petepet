@@ -43,3 +43,11 @@ GitHub Actions run 51935149347 passed on 4169beb. Both Vercel projects reached R
 
 Added finite daily and weekly scheduling, per-entry rescheduling, weekly activity summaries, recent weight comparisons, owner name editing and a provider check. Eight local tests passed, one credential-dependent case skipped. Type checks and production builds passed. The shared Google check returned the expected email fallback against live settings. The Supabase CLI has no login. No persistent notification delivery or authenticated UI verification claimed.
 Android and iOS exports passed after excluding unrelated browser reports and web/server files from Metro scanning on OneDrive.
+
+## Production authentication milestone
+
+- [x] Both Vercel projects reached Ready for 7665102. GitHub Actions run 51947897721 passed. Production health returned 200. Missing credentials returned 401 for account, pets and MIRA with the correct web CORS origin.
+- [x] Reconnected to Supabase Dashboard. Replaced the localhost Site URL with the verified web origin. Saved and read back the production and local web callback entries and the three native auth paths. Google remains disabled.
+- [ ] Verify email and reset links with dedicated inboxes on their requesting devices. Confirm two-account Storage HTTP isolation before treating signed file operations as verified.
+Care Autopilot milestone — English rules, preview and explicit confirmation are implemented on web and mobile. Both parser tests passed. Signed-in batch persistence remains unverified. All six production browser checks passed at 7665102 including the disabled Google provider fallback.
+Production build, typecheck, 10 local tests and Android/iOS exports passed with Autopilot. Extended opt-in tests for batch rollback, archived pets and concurrent medication completion. This live case is still skipped.
